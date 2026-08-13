@@ -1,0 +1,25 @@
+# FHIR Data Lakehouse Project Dependencies
+
+# Core Data Processing
+pyspark>=3.3.0
+delta-spark>=2.0.0
+
+# HTTP Requests
+requests>=2.31.0
+
+# Data Manipulation
+pandas>=1.5.0
+numpy>=1.23.0
+
+# Date/Time Handling
+python-dateutil>=2.8.0
+
+# JSON Processing
+jsonschema>=4.17.0
+
+# Utilities
+python-dotenv>=1.0.0
+
+# Optional: For local development
+# databricks-cli>=0.17.0
+# dbutils-on-local>=0.0.3

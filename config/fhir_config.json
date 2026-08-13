@@ -1,0 +1,66 @@
+{
+  "api": {
+    "base_url": "https://hapi.fhir.org/baseR4",
+    "timeout": 30,
+    "max_retries": 3,
+    "retry_delay": 2,
+    "page_size": 50,
+    "max_pages": 100
+  },
+  "resources": {
+    "patient": {
+      "endpoint": "/Patient",
+      "search_params": {
+        "_sort": "-_lastUpdated",
+        "_count": 50
+      }
+    },
+    "encounter": {
+      "endpoint": "/Encounter",
+      "search_params": {
+        "_sort": "-_lastUpdated",
+        "_count": 50
+      }
+    },
+    "observation": {
+      "endpoint": "/Observation",
+      "search_params": {
+        "_sort": "-_lastUpdated",
+        "_count": 50
+      }
+    },
+    "condition": {
+      "endpoint": "/Condition",
+      "search_params": {
+        "_sort": "-_lastUpdated",
+        "_count": 50
+      }
+    }
+  },
+  "storage": {
+    "base_path": "/FileStore/fhir_lakehouse",
+    "raw_layer": "/FileStore/fhir_lakehouse/raw",
+    "bronze_layer": "/FileStore/fhir_lakehouse/bronze",
+    "silver_layer": "/FileStore/fhir_lakehouse/silver",
+    "gold_layer": "/FileStore/fhir_lakehouse/gold",
+    "checkpoint_path": "/FileStore/fhir_lakehouse/checkpoints"
+  },
+  "ingestion": {
+    "start_date": "2026-08-11",
+    "end_date": "2026-08-13",
+    "date_format": "%Y-%m-%d",
+    "incremental": true
+  },
+  "scd_type2": {
+    "effective_date_column": "valid_from",
+    "end_date_column": "valid_to",
+    "current_flag_column": "is_current",
+    "hash_column": "row_hash"
+  },
+  "metadata": {
+    "extraction_timestamp": "extraction_timestamp",
+    "ingestion_date": "ingestion_date",
+    "api_url": "api_url_or_params",
+    "source_file": "source_file_path"
+  }
+}
